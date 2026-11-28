@@ -61,6 +61,8 @@ export default function PartnersPage() {
             <circle className="tm-partner-network-dot" cx="710" cy="456" r="4"></circle>
             <circle cx="460" cy="320" r="145"></circle>
             <circle cx="460" cy="320" r="184"></circle>
+            <circle className="tm-partner-network-orbit tm-partner-network-orbit--inner" cx="460" cy="320" r="145"></circle>
+            <circle className="tm-partner-network-orbit tm-partner-network-orbit--outer" cx="460" cy="320" r="184"></circle>
           </svg>
           <div className="tm-partner-core">
             <img loading="lazy" decoding="async" src="/assets/tanumanasa-mark.svg" alt="" width="56" height="56" />
