@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import NetworkBackground from '@/components/NetworkBackground';
 import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter } from 'react-icons/fa6';
 import { SiHuggingface } from 'react-icons/si';
 import { pageMeta } from '@/lib/seo';
@@ -80,7 +81,7 @@ export default function AboutPage() {
             <Link href="/vision" className="tm-founder-link">Read the Founder Vision <span aria-hidden="true">→</span></Link>
           </div>
           <aside className="tm-founder-brand" aria-label="Tanumanasa Research social links">
-            <img src="/assets/tanumanasa-mark.png" alt="" width="112" height="112" loading="lazy" />
+            <img src="/assets/tanumanasa-mark.svg" alt="" width="112" height="112" loading="lazy" />
             <div className="tm-founder-brand-name">TANUMANASA</div>
             <div className="tm-founder-brand-tagline">Building Sovereign AI</div>
             <div className="tm-founder-social-title">CONNECT &amp; FOLLOW</div>
@@ -121,7 +122,8 @@ export default function AboutPage() {
       </div>
     </div>
 
-    <div style={{background:"#F5ECE2"}}>
+    <div className="tm-network-cta" style={{background:"#F5ECE2"}}>
+      <NetworkBackground />
       <div data-reveal="" style={{maxWidth:"1280px",margin:"0 auto",padding:"96px 32px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"32px",flexWrap:"wrap"}} data-wrap="" data-sec="">
         <h2 style={{fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:"36px",color:"#2A1620",margin:"0",fontWeight:"600",letterSpacing:"-0.015em"}}>Read where this is going.</h2>
         <div style={{display:"flex",gap:"14px",flexWrap:"wrap"}}>

@@ -7,7 +7,7 @@ export default function AdminNav({ active, enquiries, subscribers }) {
   return (
     <aside className="adm-bar">
       <Link className="adm-brand" href="/admin" aria-label="Tanumanasa Admin home">
-        <img src="/assets/logo.png" alt="" width={38} height={38} />
+        <img src="/assets/logo.svg" alt="" width={38} height={38} />
         <span><b>TANUMANASA</b><small>ADMIN CONSOLE</small></span>
       </Link>
 

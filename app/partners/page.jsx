@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import NetworkBackground from '@/components/NetworkBackground';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -9,12 +10,21 @@ export const metadata = pageMeta({
 
 function PartnerMark({ src, alt, children }) {
   return (
-    <div style={{height:"30px",display:"flex",alignItems:"center",justifyContent:"center",marginBottom:"5px"}}>
+    <div className="tm-partner-mark">
       {src ? (
-        <img loading="lazy" decoding="async" src={src} alt={alt} style={{maxWidth:"92px",maxHeight:"27px",width:"auto",height:"auto",objectFit:"contain"}} />
+        <img loading="lazy" decoding="async" src={src} alt={alt} />
       ) : (
-        <div style={{fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:"16px",fontWeight:"700",letterSpacing:"0.04em",color:"#232F3E"}}>{children}</div>
+        <div className="tm-partner-wordmark">{children}</div>
       )}
+    </div>
+  );
+}
+
+function PartnerNode({ position, src, alt, name, category }) {
+  return (
+    <div className={`tm-partner-node tm-partner-node--${position}`}>
+      <PartnerMark src={src} alt={alt}>{name}</PartnerMark>
+      <div className="tm-partner-category">{category}</div>
     </div>
   );
 }
@@ -27,57 +37,41 @@ export default function PartnersPage() {
       <div data-drift="" style={{position:"absolute",left:"4%",bottom:"-80px",width:"300px",height:"300px",borderRadius:"50%",background:"radial-gradient(closest-side, rgba(206,169,97,0.18), rgba(206,169,97,0) 70%)"}}></div>
       <div data-reveal="" style={{maxWidth:"1280px",margin:"0 auto",padding:"110px 32px 90px",position:"relative"}} data-wrap="" data-sec="">
         <div style={{fontFamily:"Manrope,sans-serif",fontSize:"11.5px",letterSpacing:"0.26em",color:"#97713E",marginBottom:"20px"}}>{"PARTNERS & ECOSYSTEM"}</div>
-        <h1 data-shimmer="" style={{fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:"58px",lineHeight:"1.08",color:"#2A1620",margin:"0 0 24px",maxWidth:"720px",fontWeight:"600",letterSpacing:"-0.015em",textWrap:"pretty"}}>No lab builds alone.</h1>
+        <h1 data-shimmer="" style={{fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:"58px",lineHeight:"1.08",color:"#2A1620",margin:"0 0 24px",maxWidth:"720px",fontWeight:"600",letterSpacing:"-0.015em",textWrap:"pretty"}}>Collaboration  at the Core.</h1>
         <p style={{fontFamily:"Manrope,sans-serif",fontSize:"18px",lineHeight:"1.65",color:"#6B4E5E",margin:"0",maxWidth:"640px",textWrap:"pretty"}}>Our work sits within an ecosystem of public programmes, incubation, cloud infrastructure, and academic and industry collaboration.</p>
       </div>
     </div>
 
-    <div style={{background:"#F5ECE2"}}>
-      <div data-reveal="" style={{maxWidth:"1280px",margin:"0 auto",padding:"100px 32px",textAlign:"center"}} data-wrap="" data-sec="">
-        <div style={{position:"relative",width:"640px",height:"520px",margin:"0 auto",maxWidth:"100%"}} data-map="">
-          <svg viewBox="0 0 640 520" style={{position:"absolute",inset:"0",width:"100%",height:"100%"}}>
-            <line x1="320" y1="260" x2="320" y2="40" stroke="#CEA961" strokeWidth="1"></line>
-            <line x1="320" y1="260" x2="130" y2="150" stroke="#CEA961" strokeWidth="1"></line>
-            <line x1="320" y1="260" x2="510" y2="150" stroke="#CEA961" strokeWidth="1"></line>
-            <line x1="320" y1="260" x2="130" y2="370" stroke="#CEA961" strokeWidth="1"></line>
-            <line x1="320" y1="260" x2="510" y2="370" stroke="#CEA961" strokeWidth="1"></line>
-            <line x1="320" y1="260" x2="320" y2="480" stroke="#CEA961" strokeWidth="1"></line>
-            <circle cx="320" cy="260" r="150" fill="none" stroke="rgba(151,113,62,0.35)" strokeWidth="1" strokeDasharray="3 5"></circle>
+    <div className="tm-partner-network-section">
+      <div data-reveal="" className="tm-partner-network-wrap" data-wrap="" data-sec="">
+        <div className="tm-partner-network" aria-label="Tanumanasa partner ecosystem">
+          <div className="tm-partner-network-blob" aria-hidden="true"></div>
+          <svg className="tm-partner-network-lines" viewBox="0 0 920 640" aria-hidden="true">
+            <path d="M210 184 V220 C210 264 238 280 276 280"></path>
+            <path d="M710 184 V220 C710 264 682 280 644 280"></path>
+            <path d="M163 320 H276"></path>
+            <path d="M757 320 H644"></path>
+            <path d="M210 456 V420 C210 376 238 360 276 360"></path>
+            <path d="M710 456 V420 C710 376 682 360 644 360"></path>
+            <circle className="tm-partner-network-dot" cx="210" cy="184" r="4"></circle>
+            <circle className="tm-partner-network-dot" cx="710" cy="184" r="4"></circle>
+            <circle className="tm-partner-network-dot" cx="163" cy="320" r="4"></circle>
+            <circle className="tm-partner-network-dot" cx="757" cy="320" r="4"></circle>
+            <circle className="tm-partner-network-dot" cx="210" cy="456" r="4"></circle>
+            <circle className="tm-partner-network-dot" cx="710" cy="456" r="4"></circle>
+            <circle cx="460" cy="320" r="145"></circle>
+            <circle cx="460" cy="320" r="184"></circle>
           </svg>
-          <div data-float="" style={{position:"absolute",left:"320px",top:"260px",transform:"translate(-50%,-50%)",width:"120px",height:"120px",borderRadius:"50%",background:"#fff",border:"1.5px solid #CEA961",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",boxShadow:"0 16px 40px rgba(151,113,62,0.2)"}}>
-            <img loading="lazy" decoding="async" src="/assets/logo.png" alt="" width="56" height="56" style={{width:"56px",height:"56px",display:"block"}} />
-            <div style={{fontFamily:"Manrope,sans-serif",fontSize:"8px",letterSpacing:"0.22em",color:"#55092B",marginTop:"4px"}}>TANUMANASA</div>
+          <div className="tm-partner-core">
+            <img loading="lazy" decoding="async" src="/assets/tanumanasa-mark.svg" alt="" width="56" height="56" />
+            <div>TANUMANASA</div>
           </div>
-          <div style={{position:"absolute",left:"320px",top:"40px",transform:"translate(-50%,-50%)",background:"#fff",border:"1px solid #EFE6DB",borderRadius:"12px",padding:"10px 18px"}}>
-            <PartnerMark src="/assets/supporters/indiaai.png" alt="IndiaAI" />
-            <div style={{fontFamily:"Manrope,sans-serif",fontSize:"9px",letterSpacing:"0.16em",color:"#97713E"}}>NATIONAL MISSION</div>
-          </div>
-          <div style={{position:"absolute",left:"130px",top:"150px",transform:"translate(-50%,-50%)",background:"#fff",border:"1px solid #EFE6DB",borderRadius:"12px",padding:"10px 18px"}}>
-            <PartnerMark src="/assets/supporters/stpi.png" alt="STPI" />
-            <div style={{fontFamily:"Manrope,sans-serif",fontSize:"9px",letterSpacing:"0.16em",color:"#97713E"}}>INCUBATION</div>
-          </div>
-          <div style={{position:"absolute",left:"510px",top:"150px",transform:"translate(-50%,-50%)",background:"#fff",border:"1px solid #EFE6DB",borderRadius:"12px",padding:"10px 18px"}}>
-            <div style={{height:"30px",display:"flex",scale:"1.8",alignItems:"center",justifyContent:"center",marginBottom:"5px"}}>
-              <svg aria-label="AWS" role="img" viewBox="0 0 120 58" style={{display:"block",width:"92px",height:"27px",margin:"0 auto"}}>
-                <text x="60" y="29" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="26" fontWeight="700" fill="#232F3E">aws</text>
-                <path d="M24 39c19 12 49 12 70 0" fill="none" stroke="#FF9900" strokeWidth="3" strokeLinecap="round"></path>
-                <path d="M89 37l7 2-5 5" fill="none" stroke="#FF9900" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"></path>
-              </svg>
-            </div>
-            <div style={{fontFamily:"Manrope,sans-serif",fontSize:"9px",letterSpacing:"0.16em",color:"#97713E"}}>CLOUD PLATFORM</div>
-          </div>
-          <div style={{position:"absolute",left:"130px",top:"370px",transform:"translate(-50%,-50%)",background:"#fff",border:"1px solid #EFE6DB",borderRadius:"12px",padding:"10px 18px"}}>
-            <PartnerMark src="/assets/supporters/startup-odisha.png" alt="Startup Odisha" />
-            <div style={{fontFamily:"Manrope,sans-serif",fontSize:"9px",letterSpacing:"0.16em",color:"#97713E"}}>INSTITUTIONAL</div>
-          </div>
-          <div style={{position:"absolute",left:"510px",top:"370px",transform:"translate(-50%,-50%)",background:"#fff",border:"1px solid #EFE6DB",borderRadius:"12px",padding:"10px 18px"}}>
-            <PartnerMark src="/assets/supporters/aic.png" alt="AIC Nalanda" />
-            <div style={{fontFamily:"Manrope,sans-serif",fontSize:"9px",letterSpacing:"0.16em",color:"#97713E"}}>INCUBATION</div>
-          </div>
-          <div style={{position:"absolute",left:"320px",top:"480px",transform:"translate(-50%,-50%)",background:"#fff",border:"1px solid #EFE6DB",borderRadius:"12px",padding:"10px 18px"}}>
-            <PartnerMark alt="Universities">Universities</PartnerMark>
-            <div style={{fontFamily:"Manrope,sans-serif",fontSize:"9px",letterSpacing:"0.16em",color:"#97713E"}}>ACADEMIC</div>
-          </div>
+          <PartnerNode position="top-left" src="/assets/supporters/indiaai.svg" alt="IndiaAI" name="IndiaAI" category="NATIONAL MISSION" />
+          <PartnerNode position="top-right" src="/assets/supporters/stpi.svg" alt="STPI" name="STPI" category="INCUBATION" />
+          <PartnerNode position="middle-left" src="/assets/supporters/startup-odisha.svg" alt="Startup Odisha" name="Startup Odisha" category="INSTITUTIONAL" />
+          <PartnerNode position="middle-right" name="AWS" category="CLOUD PLATFORM" />
+          <PartnerNode position="bottom-left" src="/assets/supporters/aic.svg" alt="AIC Nalanda" name="AIC Nalanda" category="INCUBATION" />
+          <PartnerNode position="bottom-right" name="Universities" category="ACADEMIC" />
         </div>
       </div>
     </div>
@@ -106,7 +100,8 @@ export default function PartnersPage() {
       </div>
     </div>
 
-    <div style={{background:"#F5ECE2"}}>
+    <div className="tm-network-cta" style={{background:"#F5ECE2"}}>
+      <NetworkBackground />
       <div data-reveal="" style={{maxWidth:"1280px",margin:"0 auto",padding:"96px 32px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"32px",flexWrap:"wrap"}} data-wrap="" data-sec="">
         <h2 style={{fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:"36px",color:"#2A1620",margin:"0",fontWeight:"600",letterSpacing:"-0.015em"}}>Join the ecosystem.</h2>
         <Link className="hv1" href="/contact?intent=partnership" style={{background:"#920D54",color:"#fff",fontFamily:"Manrope,sans-serif",fontSize:"15px",fontWeight:"600",textDecoration:"none",padding:"14px 28px",borderRadius:"999px",flex:"none"}}>Become a partner →</Link>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import NetworkBackground from '@/components/NetworkBackground';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -63,7 +64,8 @@ export default function CloudPage() {
       </div>
     </div>
 
-    <div style={{background:"#F5ECE2"}}>
+    <div className="tm-network-cta" style={{background:"#F5ECE2"}}>
+      <NetworkBackground />
       <div data-reveal="" style={{maxWidth:"1280px",margin:"0 auto",padding:"96px 32px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"32px",flexWrap:"wrap"}} data-wrap="" data-sec="">
         <div>
           <h2 style={{fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:"36px",color:"#2A1620",margin:"0 0 8px",fontWeight:"600",letterSpacing:"-0.015em"}}>Infrastructure is half the story.</h2>

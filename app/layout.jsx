@@ -11,7 +11,7 @@ export const metadata = {
   description: "Tanumanasa Research builds foundation models for India's languages and develops responsible AI for enterprises.",
   applicationName: 'Tanumanasa Research',
   authors: [{ name: 'Tanumanasa Research Pvt. Ltd.' }],
-  icons: { icon: '/favicon.png', apple: '/assets/apple-touch-icon.png' },
+  icons: { icon: '/favicon.svg', apple: '/assets/apple-touch-icon.svg' },
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -21,7 +21,7 @@ export const metadata = {
     description: "Tanumanasa Research builds foundation models for India's languages and develops responsible AI for enterprises.",
     url: '/',
     images: [{
-      url: '/assets/og-image.png',
+      url: '/assets/og-image.svg',
       width: 1200,
       height: 630,
       alt: "Tanumanasa Research — foundation models for India's languages",
@@ -31,7 +31,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Tanumanasa Research',
     description: "Tanumanasa Research builds foundation models for India's languages and develops responsible AI for enterprises.",
-    images: ['/assets/og-image.png'],
+    images: ['/assets/og-image.svg'],
   },
   robots: { index: true, follow: true, 'max-image-preview': 'large' },
   formatDetection: { telephone: false },
