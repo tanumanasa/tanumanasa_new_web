@@ -32,28 +32,37 @@ function Card({ item, kind, index }) {
     </>
   ) : (
     <>
-      <div className="meta">
-        <span className="cat">{item.cat}</span>
-        {item.date && <span className="date">{item.date}</span>}
-        {item.meta && <span className="date">{item.meta}</span>}
+      {item.image && (
+        <div className="tm-news-visual" aria-hidden="true">
+          <img src={item.image} alt="" loading="lazy" />
+        </div>
+      )}
+      <div className={item.image ? 'tm-news-content' : ''}>
+        <div className="meta">
+          <span className="cat">{item.cat}</span>
+          {item.date && <span className="date">{item.date}</span>}
+          {item.meta && <span className="date">{item.meta}</span>}
+        </div>
+        <h3>{item.title}</h3>
+        <p>{item.blurb}</p>
+        {item.cta && <span className="go">{item.cta + ' →'}</span>}
       </div>
-      <h3>{item.title}</h3>
-      <p>{item.blurb}</p>
-      {item.cta && <span className="go">{item.cta + ' →'}</span>}
     </>
   );
-  if (!item.url) return <article className={`tm-card${isResource ? ' tm-resource-card' : ''}`}>{inner}</article>;
+  const cardClass = `tm-card${isResource ? ' tm-resource-card' : !isResource && item.image ? ' tm-news-card' : ''}`;
+  const category = isResource ? item.cat?.trim().toLowerCase() : undefined;
+  if (!item.url) return <article className={cardClass} data-category={category}>{inner}</article>;
   if (/^https?:/i.test(item.url)) {
-    return <a className={`tm-card${isResource ? ' tm-resource-card' : ''}`} href={item.url} target="_blank" rel="noopener noreferrer">{inner}<span className="sr-only"> (opens in a new tab)</span></a>;
+    return <a className={cardClass} data-category={category} href={item.url} target="_blank" rel="noopener noreferrer">{inner}<span className="sr-only"> (opens in a new tab)</span></a>;
   }
-  return <Link className={`tm-card${isResource ? ' tm-resource-card' : ''}`} href={item.url}>{inner}</Link>;
+  return <Link className={cardClass} data-category={category} href={item.url}>{inner}</Link>;
 }
 
-export default function CardList({ kind, label = 'Filter', categories = [], showAll = true, items: suppliedItems }) {
+export default function CardList({ kind, label = 'Filter', categories = [], showAll = true, categoriesOnly = false, items: suppliedItems }) {
   const items = suppliedItems ?? CONTENT[kind] ?? [];
   const cats = useMemo(
-    () => Array.from(new Set([...categories, ...items.map((i) => i.cat)])),
-    [categories, items]
+    () => Array.from(new Set(categoriesOnly ? categories : [...categories, ...items.map((i) => i.cat)])),
+    [categories, categoriesOnly, items]
   );
   const filterOptions = useMemo(
     () => showAll ? ['All', ...cats] : cats,
@@ -77,15 +86,18 @@ export default function CardList({ kind, label = 'Filter', categories = [], show
   }
 
   const list = active === 'All' ? items : items.filter((i) => i.cat === active);
+  const showFilters = !categoriesOnly || cats.length > 0;
 
   return (
     <>
-      <div className="tm-filters" role="toolbar" aria-label={label}>
-        {filterOptions.map((c) => (
-          <button key={c} type="button" className="tm-chip" aria-pressed={c === active} onClick={() => choose(c)}>{c}</button>
-        ))}
-      </div>
-      <div className={`tm-grid3 tm-grid3-${kind}`} style={{ marginTop: 36 }} aria-live="polite">
+      {showFilters && (
+        <div className="tm-filters" role="toolbar" aria-label={label}>
+          {filterOptions.map((c) => (
+            <button key={c} type="button" className="tm-chip" aria-pressed={c === active} onClick={() => choose(c)}>{c}</button>
+          ))}
+        </div>
+      )}
+      <div className={`tm-grid3 tm-grid3-${kind}`} style={{ marginTop: showFilters ? 36 : 0 }} aria-live="polite">
         {list.length ? list.map((i, index) => <Card key={i.title} item={i} kind={kind} index={index} />) : <p className="tm-empty">Nothing here yet — check back soon.</p>}
       </div>
     </>

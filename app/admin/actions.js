@@ -5,7 +5,8 @@ import path from 'node:path';
 import { redirect } from 'next/navigation';
 import { headers } from 'next/headers';
 import { EDITORIAL_IMAGE_DIR, getDb, nowIso } from '@/lib/db';
-import { EDITORIAL_KINDS } from '@/lib/editorial';
+import { EDITORIAL_KINDS, getResourceCategories } from '@/lib/editorial';
+import { countEditorialTitleWords, EDITORIAL_TITLE_WORD_LIMIT } from '@/lib/editorial-validation';
 import { STATUSES } from '@/lib/config';
 import { clean, clientIp, ipHash, rateLimit } from '@/lib/security';
 import { clearAdmin, getAdmin, setAdmin, verifyPassword } from '@/lib/session';
@@ -104,6 +105,7 @@ export async function saveEditorialContent(formData) {
   const id = rawId ? Number(rawId) : 0;
   if (rawId && (!Number.isSafeInteger(id) || id < 1)) redirect(`${config.route}?error=invalid`);
   const title = clean(String(formData.get('title') || ''), 180);
+  const publishDate = String(formData.get('publishDate') || '');
   const category = clean(String(formData.get('category') || ''), 60);
   const summary = clean(String(formData.get('summary') || ''), 500);
   const body = clean(String(formData.get('body') || ''), 50000);
@@ -115,6 +117,15 @@ export async function saveEditorialContent(formData) {
   const returnPath = `${config.route}${id ? `?edit=${id}` : '?new=1'}`;
 
   if (!title || !category || !summary || !body || !slug) redirect(`${returnPath}&error=invalid`);
+  if (countEditorialTitleWords(title) > EDITORIAL_TITLE_WORD_LIMIT) redirect(`${returnPath}&error=title`);
+  if (kind === 'blog' && !getResourceCategories().some((resourceCategory) => resourceCategory.name === category)) {
+    redirect(`${returnPath}&error=category`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(publishDate)) redirect(`${returnPath}&error=invalid`);
+  const calendarDate = new Date(`${publishDate}T00:00:00.000Z`);
+  if (!Number.isFinite(calendarDate.getTime()) || calendarDate.toISOString().slice(0, 10) !== publishDate) {
+    redirect(`${returnPath}&error=invalid`);
+  }
   if (kind === 'news' && slug === 'tanumanasa-building-sovereign-multilingual-ai-for-bharat') redirect(`${returnPath}&error=slug`);
 
   const db = getDb();
@@ -126,16 +137,14 @@ export async function saveEditorialContent(formData) {
     : null;
   if (id && !existing) redirect(`${config.route}?error=not-found`);
 
-  const imageUpload = kind === 'blog'
-    ? await storeEditorialImage(formData.get('image'))
-    : { filename: null, invalid: false };
+  const imageUpload = await storeEditorialImage(formData.get('image'));
   if (imageUpload.invalid) redirect(`${returnPath}&error=image`);
 
   const now = nowIso();
+  const publishedAt = new Date(`${publishDate}T12:00:00+05:30`).toISOString();
   const imageFilename = imageUpload.filename || existing?.image_filename || null;
   try {
     if (id) {
-      const publishedAt = published ? existing.published_at || now : existing.published_at;
       db.prepare(`
         UPDATE editorial_content
         SET slug = ?, category = ?, title = ?, summary = ?, body = ?, image_filename = ?, published = ?, updated_at = ?, published_at = ?
@@ -145,7 +154,7 @@ export async function saveEditorialContent(formData) {
       db.prepare(`
         INSERT INTO editorial_content (kind, slug, category, title, summary, body, image_filename, published, created_at, updated_at, published_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `).run(kind, slug, category, title, summary, body, imageFilename, published, now, now, published ? now : null);
+      `).run(kind, slug, category, title, summary, body, imageFilename, published, now, now, publishedAt);
     }
   } catch (error) {
     await removeEditorialImage(imageUpload.filename);
@@ -154,6 +163,35 @@ export async function saveEditorialContent(formData) {
 
   if (imageUpload.filename && existing?.image_filename) await removeEditorialImage(existing.image_filename);
   redirect(`${config.route}?saved=1`);
+}
+
+export async function createResourceCategory(formData) {
+  await requireAdmin();
+  const name = clean(String(formData.get('name') || ''), 60);
+  if (!name) redirect('/admin/blogs?categoryError=invalid');
+  if (name.toLowerCase() === 'all') redirect('/admin/blogs?categoryError=reserved');
+
+  const db = getDb();
+  getResourceCategories();
+  if (db.prepare('SELECT id FROM resource_categories WHERE name = ?').get(name)) {
+    redirect('/admin/blogs?categoryError=exists');
+  }
+  const position = db.prepare('SELECT COALESCE(MAX(position), -1) + 1 AS next FROM resource_categories').get().next;
+  db.prepare('INSERT INTO resource_categories (name, visible, position) VALUES (?, 1, ?)').run(name, position);
+  redirect('/admin/blogs?categoryAdded=1');
+}
+
+export async function saveResourceCategoryVisibility(formData) {
+  await requireAdmin();
+  const db = getDb();
+  const categories = getResourceCategories();
+  const update = db.prepare('UPDATE resource_categories SET visible = ? WHERE id = ?');
+  db.transaction(() => {
+    for (const category of categories) {
+      update.run(formData.has(`visible-${category.id}`) ? 1 : 0, category.id);
+    }
+  })();
+  redirect('/admin/blogs?categoriesSaved=1');
 }
 
 export async function setEditorialPublished(formData) {

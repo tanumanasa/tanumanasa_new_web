@@ -1,7 +1,7 @@
 import CardList from '@/components/CardList';
 import SubscribeForm from '@/components/SubscribeForm';
 import { CONTENT } from '@/lib/content';
-import { editorialCards } from '@/lib/editorial';
+import { editorialCards, getResourceCategories } from '@/lib/editorial';
 import { pageMeta } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -13,6 +13,8 @@ export const metadata = pageMeta({
 });
 
 export default function ResourcesPage() {
+  const categories = getResourceCategories({ visibleOnly: true }).map(({ name }) => name);
+
   return (
     <>
     <div data-stars="50" style={{background:"#FFFDFB",position:"relative",overflow:"hidden"}}>
@@ -27,7 +29,7 @@ export default function ResourcesPage() {
 
     <section data-list="resources" aria-label="Resources" style={{background:"#FFFDFB"}}>
       <div style={{maxWidth:"1280px",margin:"0 auto",padding:"10px 32px 100px"}} data-wrap="">
-        <CardList kind="resources" label="Filter resources" categories={["Blog", "Research Report", "Case Study", "White Paper", "AI Guide"]} items={[...CONTENT.resources, ...editorialCards('blog')]} />
+        <CardList kind="resources" label="Filter resources" categories={categories} categoriesOnly items={[...CONTENT.resources, ...editorialCards('blog')]} />
       </div>
     </section>
 

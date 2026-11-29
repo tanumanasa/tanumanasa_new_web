@@ -31,15 +31,6 @@ export default function NewsroomPage() {
       </div>
     </section>
 
-    <div id="press-kit" style={{background:"#F5ECE2"}}>
-      <div data-reveal="" style={{maxWidth:"1280px",margin:"0 auto",padding:"96px 32px"}} data-wrap="" data-sec="">
-        <div style={{background:"#fff",border:"1px solid #EFE6DB",borderRadius:"16px",padding:"46px 44px"}}>
-          <div style={{fontFamily:"Manrope,sans-serif",fontSize:"11.5px",letterSpacing:"0.24em",color:"#920D54",marginBottom:"18px"}}>PRESS KIT</div>
-          <p style={{fontFamily:"Manrope,sans-serif",fontSize:"18px",lineHeight:"1.55",color:"#6B4E5E",margin:"0 0 26px",maxWidth:"680px"}}>Logos, brand guide, founder bio and headshots, and company boilerplate — everything a journalist needs.</p>
-          <a href="/tanumanasa-press-kit.zip" download="tanumanasa-press-kit.zip" className="tm-link">Download press kit →</a>
-        </div>
-      </div>
-    </div>
     </>
   );
 }

@@ -3,16 +3,23 @@ import { FiEdit2, FiExternalLink, FiEye, FiEyeOff, FiFileText, FiTrash2 } from '
 import { redirect } from 'next/navigation';
 import { getAdmin } from '@/lib/session';
 import { getDb } from '@/lib/db';
-import { EDITORIAL_KINDS, getEditorialEntries } from '@/lib/editorial';
+import { EDITORIAL_KINDS, editorialDateInput, getEditorialEntries, getResourceCategories } from '@/lib/editorial';
+import { EDITORIAL_TITLE_WORD_LIMIT } from '@/lib/editorial-validation';
 import AdminNav, { fmtDate } from './AdminNav';
 import ConfirmSubmitButton from './ConfirmSubmitButton';
-import { deleteEditorialContent, saveEditorialContent, setEditorialPublished } from './actions';
+import EditorialForm from './EditorialForm';
+import { createResourceCategory, deleteEditorialContent, saveResourceCategoryVisibility, setEditorialPublished } from './actions';
 
 const errorMessages = {
   invalid: 'Please complete every field and use a URL-safe slug.',
   slug: 'That slug is already in use for this section.',
   'not-found': 'The content entry could not be found.',
   image: 'Choose a JPEG, PNG, or WebP image smaller than 5 MB.',
+  title: `Titles can contain no more than ${EDITORIAL_TITLE_WORD_LIMIT} words.`,
+  category: 'Choose a category from the list.',
+  'category-invalid': 'Enter a category name.',
+  'category-exists': 'That category already exists.',
+  'category-reserved': '"All" is reserved for the all-cards filter.',
 };
 
 export default async function EditorialManager({ kind, searchParams }) {
@@ -30,6 +37,7 @@ export default async function EditorialManager({ kind, searchParams }) {
   const enquiries = db.prepare('SELECT COUNT(*) AS n FROM enquiries').get().n;
   const subscribers = db.prepare("SELECT COUNT(*) AS n FROM subscribers WHERE status = 'active'").get().n;
   const active = kind === 'blog' ? 'blogs' : 'newsroom';
+  const resourceCategories = kind === 'blog' ? getResourceCategories() : [];
   const showForm = sp.new === '1' || Boolean(editingId);
 
   return (
@@ -37,6 +45,9 @@ export default async function EditorialManager({ kind, searchParams }) {
       <AdminNav active={active} enquiries={enquiries} subscribers={subscribers} />
       <main>
         {sp.saved && <p className="alert ok">Content saved.</p>}
+        {sp.categoriesSaved && <p className="alert ok">Category visibility saved.</p>}
+        {sp.categoryAdded && <p className="alert ok">Category added. It is now available when creating a post.</p>}
+        {sp.categoryError && <p className="alert err" role="alert">{errorMessages[`category-${sp.categoryError}`] || 'Unable to save that category.'}</p>}
         {sp.removed && <p className="alert ok">Content deleted.</p>}
         {sp.error && !showForm && <p className="alert err" role="alert">{errorMessages[sp.error] || 'Unable to complete that action.'}</p>}
         <div className="editorial-heading">
@@ -46,6 +57,33 @@ export default async function EditorialManager({ kind, searchParams }) {
           </div>
           <Link className="btn" href={`${config.route}?new=1`} scroll={false}>+ New {kind === 'blog' ? 'blog post' : 'news item'}</Link>
         </div>
+
+        {kind === 'blog' && (
+          <section className="card editorial-category-manager">
+            <header>
+              <h2>Resource categories</h2>
+              <p className="muted">Create categories for posts and choose which category buttons appear on the public Resources page.</p>
+            </header>
+            <form className="editorial-category-visibility" action={saveResourceCategoryVisibility}>
+              <div className="editorial-category-list">
+                {resourceCategories.map((category) => (
+                  <label key={category.id}>
+                    <input type="checkbox" name={`visible-${category.id}`} value="1" defaultChecked={Boolean(category.visible)} />
+                    {category.name}
+                  </label>
+                ))}
+              </div>
+              <button type="submit">Save visibility</button>
+            </form>
+            <form className="editorial-category-create" action={createResourceCategory}>
+              <label htmlFor="new-resource-category">Create a category</label>
+              <div>
+                <input id="new-resource-category" name="name" required maxLength={60} placeholder="Category name" />
+                <button type="submit">Add category</button>
+              </div>
+            </form>
+          </section>
+        )}
 
         {entries.length ? (
           <div className="tablewrap editorial-tablewrap">
@@ -131,48 +169,13 @@ export default async function EditorialManager({ kind, searchParams }) {
             </div>
             {sp.error && <p className="alert err" role="alert">{errorMessages[sp.error] || 'Unable to complete that action.'}</p>}
             {editingId > 0 && !editing && <p className="alert err">This entry was not found.</p>}
-            <form action={saveEditorialContent} className="stack">
-              <input type="hidden" name="kind" value={kind} />
-              {editing && <input type="hidden" name="id" value={editing.id} />}
-              <label htmlFor="editorial-title">Title</label>
-              <input id="editorial-title" name="title" required maxLength={180} defaultValue={editing?.title || ''} />
-
-              <label htmlFor="editorial-slug">URL slug</label>
-              <input id="editorial-slug" name="slug" required maxLength={120} pattern="[A-Za-z0-9-]+" title="Use letters, numbers, and hyphens." defaultValue={editing?.slug || ''} />
-
-              <label htmlFor="editorial-category">Category</label>
-              <input id="editorial-category" name="category" required maxLength={60} defaultValue={editing?.category || config.category} />
-
-              <label htmlFor="editorial-summary">Summary</label>
-              <textarea id="editorial-summary" name="summary" required maxLength={500} rows={3} defaultValue={editing?.summary || ''} />
-
-              {kind === 'blog' && (
-                <>
-                  {editing?.image_filename && (
-                    <div className="editorial-image-preview">
-                      <img src={`/api/editorial-images/${editing.image_filename}`} alt={`Current cover for ${editing.title}`} />
-                      <span>Current cover image</span>
-                    </div>
-                  )}
-                  <label htmlFor="editorial-image">Cover image <span className="muted">(JPEG, PNG or WebP · max 5 MB)</span></label>
-                  <input id="editorial-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
-                  <p className="editorial-image-help">{editing?.image_filename ? 'Leave this blank to keep the current image.' : 'Optional. Add a cover image for the resource card and article page.'}</p>
-                </>
-              )}
-
-              <label htmlFor="editorial-body">Article body <span className="muted">(plain text; separate paragraphs with a blank line)</span></label>
-              <textarea id="editorial-body" name="body" required maxLength={50000} rows={12} defaultValue={editing?.body || ''} />
-
-              <label className="editorial-publish">
-                <input type="checkbox" name="published" value="1" defaultChecked={Boolean(editing?.published)} />
-                Publish on the public site
-              </label>
-
-              <div className="editorial-form-actions">
-                <button type="submit">Save content</button>
-                <Link className="btn ghost" href={config.route}>Cancel</Link>
-              </div>
-            </form>
+            <EditorialForm
+              kind={kind}
+              config={config}
+              editing={editing}
+              initialPublishDate={editorialDateInput(editing?.published_at || new Date())}
+              resourceCategories={resourceCategories}
+            />
           </section>
         </div>
       )}
