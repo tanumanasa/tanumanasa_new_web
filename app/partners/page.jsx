@@ -53,12 +53,6 @@ export default function PartnersPage() {
             <path d="M757 320 H644"></path>
             <path d="M210 456 V420 C210 376 238 360 276 360"></path>
             <path d="M710 456 V420 C710 376 682 360 644 360"></path>
-            <circle className="tm-partner-network-dot" cx="210" cy="184" r="4"></circle>
-            <circle className="tm-partner-network-dot" cx="710" cy="184" r="4"></circle>
-            <circle className="tm-partner-network-dot" cx="163" cy="320" r="4"></circle>
-            <circle className="tm-partner-network-dot" cx="757" cy="320" r="4"></circle>
-            <circle className="tm-partner-network-dot" cx="210" cy="456" r="4"></circle>
-            <circle className="tm-partner-network-dot" cx="710" cy="456" r="4"></circle>
             <circle cx="460" cy="320" r="145"></circle>
             <circle cx="460" cy="320" r="184"></circle>
             <circle className="tm-partner-network-orbit tm-partner-network-orbit--inner" cx="460" cy="320" r="145"></circle>

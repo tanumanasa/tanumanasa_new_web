@@ -16,26 +16,18 @@ export default function EditorialArticle({ entry, kind, relatedCards, backHref, 
         <Link href={backHref} className="tm-link">← Back to {backLabel}</Link>
         <EditorialReader
           title={entry.title}
+          summary={entry.summary}
           body={entry.body}
           category={entry.category}
           date={date}
+          imageUrl={entry.image_filename ? `/api/editorial-images/${encodeURIComponent(entry.image_filename)}` : null}
           relatedContent={relatedCards.length > 0 ? (
             <section className="editorial-related-list" aria-labelledby="editorial-related-title">
               <h2 id="editorial-related-title">{kind === 'blog' ? 'Related articles' : 'Related newsroom updates'}</h2>
               <CardList kind={kind === 'blog' ? 'resources' : 'news'} items={relatedCards} showFilters={false} />
             </section>
           ) : null}
-        >
-          <>
-            <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '52px', lineHeight: '1.08', color: '#2A1620', margin: '0 0 22px', fontWeight: '600', letterSpacing: '-0.015em' }}>{entry.title}</h1>
-            <p style={{ fontFamily: 'Manrope,sans-serif', fontSize: '19px', lineHeight: '1.7', color: '#6B4E5E', margin: '0 0 42px' }}>{entry.summary}</p>
-            {entry.image_filename && (
-              <div className="editorial-article-cover">
-                <img src={`/api/editorial-images/${encodeURIComponent(entry.image_filename)}`} alt={entry.title} />
-              </div>
-            )}
-          </>
-        </EditorialReader>
+        />
       </article>
     </main>
   );

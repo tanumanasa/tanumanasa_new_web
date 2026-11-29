@@ -4,14 +4,23 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { FaLinkedinIn, FaTwitter } from 'react-icons/fa';
 import { FiPause, FiPlay, FiShare2, FiSquare, FiVolume2 } from 'react-icons/fi';
 
-export default function EditorialReader({ title, body, category, date, children, relatedContent }) {
+export default function EditorialReader({ title, summary, body, category, date, imageUrl, relatedContent }) {
   const paragraphs = useMemo(
     () => body.split(/\r?\n\s*\r?\n/).map((text) => text.trim()).filter(Boolean),
     [body]
   );
+  const segments = useMemo(
+    () => [
+      { text: `${category}. ${date}` },
+      { text: title },
+      { text: summary },
+      ...paragraphs.map((text) => ({ text })),
+    ],
+    [category, date, paragraphs, summary, title]
+  );
   const [reading, setReading] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [activeParagraph, setActiveParagraph] = useState(-1);
+  const [activeSegment, setActiveSegment] = useState(-1);
   const [message, setMessage] = useState('');
   const [shareUrl, setShareUrl] = useState('');
   const readingRef = useRef(false);
@@ -20,23 +29,23 @@ export default function EditorialReader({ title, body, category, date, children,
   function speakParagraph(index, session) {
     if (!readingRef.current || sessionRef.current !== session) return;
 
-    const utterance = new window.SpeechSynthesisUtterance(paragraphs[index]);
+    const utterance = new window.SpeechSynthesisUtterance(segments[index].text);
     utterance.lang = 'en-IN';
     utterance.onstart = () => {
       if (sessionRef.current === session) {
-        setActiveParagraph(index);
-        setMessage(`Reading paragraph ${index + 1} of ${paragraphs.length}.`);
+        setActiveSegment(index);
+        setMessage(`Reading section ${index + 1} of ${segments.length}.`);
       }
     };
     utterance.onend = () => {
       if (!readingRef.current || sessionRef.current !== session) return;
-      if (index + 1 < paragraphs.length) {
+      if (index + 1 < segments.length) {
         speakParagraph(index + 1, session);
       } else {
         readingRef.current = false;
         setReading(false);
         setPaused(false);
-        setActiveParagraph(-1);
+        setActiveSegment(-1);
         setMessage('Finished reading.');
       }
     };
@@ -45,7 +54,7 @@ export default function EditorialReader({ title, body, category, date, children,
       readingRef.current = false;
       setReading(false);
       setPaused(false);
-      setActiveParagraph(-1);
+      setActiveSegment(-1);
       setMessage(`Audio playback stopped: ${event.error}.`);
     };
     window.speechSynthesis.speak(utterance);
@@ -56,7 +65,7 @@ export default function EditorialReader({ title, body, category, date, children,
       setMessage('Audio reading is not supported in this browser.');
       return;
     }
-    if (!paragraphs.length) {
+    if (!segments.length) {
       setMessage('There is no article text to read.');
       return;
     }
@@ -66,8 +75,8 @@ export default function EditorialReader({ title, body, category, date, children,
     readingRef.current = true;
     setReading(true);
     setPaused(false);
-    setActiveParagraph(0);
-    setMessage(`Reading paragraph 1 of ${paragraphs.length}.`);
+    setActiveSegment(0);
+    setMessage(`Reading section 1 of ${segments.length}.`);
     speakParagraph(0, session);
   }
 
@@ -79,7 +88,7 @@ export default function EditorialReader({ title, body, category, date, children,
     if (paused) {
       window.speechSynthesis.resume();
       setPaused(false);
-      setMessage(`Reading paragraph ${activeParagraph + 1} of ${paragraphs.length}.`);
+      setMessage(`Reading section ${activeSegment + 1} of ${segments.length}.`);
     } else {
       window.speechSynthesis.pause();
       setPaused(true);
@@ -93,7 +102,7 @@ export default function EditorialReader({ title, body, category, date, children,
     window.speechSynthesis?.cancel();
     setReading(false);
     setPaused(false);
-    setActiveParagraph(-1);
+    setActiveSegment(-1);
     setMessage('Reading stopped.');
   }
 
@@ -135,7 +144,7 @@ export default function EditorialReader({ title, body, category, date, children,
   return (
     <>
       <div className="editorial-article-meta-row">
-        <div className="editorial-article-category-date">
+        <div className="editorial-article-category-date" aria-current={activeSegment === 0 ? 'true' : undefined}>
           {category.toUpperCase()} · {date}
         </div>
         <div className="editorial-reader-toolbar" aria-label="Article tools">
@@ -153,10 +162,28 @@ export default function EditorialReader({ title, body, category, date, children,
         </div>
       </div>
       {message && <p className="editorial-reader-status" role="status">{message}</p>}
-      {children}
+      <h1
+        className="editorial-article-title"
+        aria-current={activeSegment === 1 ? 'true' : undefined}
+        style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '52px', lineHeight: '1.08', color: '#2A1620', margin: '0 0 22px', fontWeight: '600', letterSpacing: '-0.015em' }}
+      >
+        {title}
+      </h1>
+      <p
+        className="editorial-article-summary"
+        aria-current={activeSegment === 2 ? 'true' : undefined}
+        style={{ fontFamily: 'Manrope,sans-serif', fontSize: '19px', lineHeight: '1.7', color: '#6B4E5E', margin: '0 0 42px' }}
+      >
+        {summary}
+      </p>
+      {imageUrl && (
+        <div className="editorial-article-cover">
+          <img src={imageUrl} alt={title} />
+        </div>
+      )}
       <div className="editorial-article-body">
         {paragraphs.map((paragraph, index) => (
-          <p key={index} aria-current={activeParagraph === index ? 'true' : undefined}>
+          <p key={index} aria-current={activeSegment === index + 3 ? 'true' : undefined}>
             {paragraph}
           </p>
         ))}
