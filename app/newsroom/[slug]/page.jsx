@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import EditorialArticle from '@/components/EditorialArticle';
-import { getPublishedEditorialEntry } from '@/lib/editorial';
+import { getPublishedEditorialEntry, relatedEditorialCards } from '@/lib/editorial';
 import { pageMeta } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -24,5 +24,13 @@ export default async function NewsroomArticlePage({ params }) {
   const entry = getPublishedEditorialEntry('news', slug);
   if (!entry) notFound();
 
-  return <EditorialArticle entry={entry} backHref="/newsroom" backLabel="newsroom" />;
+  return (
+    <EditorialArticle
+      entry={entry}
+      kind="news"
+      relatedCards={relatedEditorialCards('news', entry)}
+      backHref="/newsroom"
+      backLabel="newsroom"
+    />
+  );
 }

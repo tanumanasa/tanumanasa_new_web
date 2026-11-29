@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { FaLinkedinIn, FaTwitter } from 'react-icons/fa';
 import { FiPause, FiPlay, FiShare2, FiSquare, FiVolume2 } from 'react-icons/fi';
 
-export default function EditorialReader({ title, body, category, date, children }) {
+export default function EditorialReader({ title, body, category, date, children, relatedContent }) {
   const paragraphs = useMemo(
     () => body.split(/\r?\n\s*\r?\n/).map((text) => text.trim()).filter(Boolean),
     [body]
@@ -161,6 +161,7 @@ export default function EditorialReader({ title, body, category, date, children 
           </p>
         ))}
       </div>
+      {relatedContent}
       <nav className="editorial-social-share" aria-label="Share this article">
         <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn" title="Share on LinkedIn">
           <FaLinkedinIn aria-hidden="true" />

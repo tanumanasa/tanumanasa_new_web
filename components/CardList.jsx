@@ -58,7 +58,7 @@ function Card({ item, kind, index }) {
   return <Link className={cardClass} data-category={category} href={item.url}>{inner}</Link>;
 }
 
-export default function CardList({ kind, label = 'Filter', categories = [], showAll = true, categoriesOnly = false, items: suppliedItems }) {
+export default function CardList({ kind, label = 'Filter', categories = [], showAll = true, categoriesOnly = false, showFilters = true, items: suppliedItems }) {
   const items = suppliedItems ?? CONTENT[kind] ?? [];
   const cats = useMemo(
     () => Array.from(new Set(categoriesOnly ? categories : [...categories, ...items.map((i) => i.cat)])),
@@ -85,19 +85,19 @@ export default function CardList({ kind, label = 'Filter', categories = [], show
     window.history.replaceState(null, '', url);
   }
 
-  const list = active === 'All' ? items : items.filter((i) => i.cat === active);
-  const showFilters = !categoriesOnly || cats.length > 0;
+  const list = !showFilters || active === 'All' ? items : items.filter((i) => i.cat === active);
+  const showFilterControls = showFilters && (!categoriesOnly || cats.length > 0);
 
   return (
     <>
-      {showFilters && (
+      {showFilterControls && (
         <div className="tm-filters" role="toolbar" aria-label={label}>
           {filterOptions.map((c) => (
             <button key={c} type="button" className="tm-chip" aria-pressed={c === active} onClick={() => choose(c)}>{c}</button>
           ))}
         </div>
       )}
-      <div className={`tm-grid3 tm-grid3-${kind}`} style={{ marginTop: showFilters ? 36 : 0 }} aria-live="polite">
+      <div className={`tm-grid3 tm-grid3-${kind}`} style={{ marginTop: showFilterControls ? 36 : 0 }} aria-live="polite">
         {list.length ? list.map((i, index) => <Card key={i.title} item={i} kind={kind} index={index} />) : <p className="tm-empty">Nothing here yet — check back soon.</p>}
       </div>
     </>

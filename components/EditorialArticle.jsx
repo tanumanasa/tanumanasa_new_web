@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import CardList from './CardList';
 import EditorialReader from './EditorialReader';
 
-export default function EditorialArticle({ entry, backHref, backLabel }) {
+export default function EditorialArticle({ entry, kind, relatedCards, backHref, backLabel }) {
   const date = new Date(entry.published_at).toLocaleDateString('en-IN', {
     day: '2-digit',
     month: 'long',
@@ -18,6 +19,12 @@ export default function EditorialArticle({ entry, backHref, backLabel }) {
           body={entry.body}
           category={entry.category}
           date={date}
+          relatedContent={relatedCards.length > 0 ? (
+            <section className="editorial-related-list" aria-labelledby="editorial-related-title">
+              <h2 id="editorial-related-title">{kind === 'blog' ? 'Related articles' : 'Related newsroom updates'}</h2>
+              <CardList kind={kind === 'blog' ? 'resources' : 'news'} items={relatedCards} showFilters={false} />
+            </section>
+          ) : null}
         >
           <>
             <h1 style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: '52px', lineHeight: '1.08', color: '#2A1620', margin: '0 0 22px', fontWeight: '600', letterSpacing: '-0.015em' }}>{entry.title}</h1>
