@@ -26,7 +26,7 @@ export default function AboutPage() {
       <div style={{position:"absolute",right:"-260px",top:"-260px",width:"760px",height:"560px",borderRadius:"50%",background:"radial-gradient(closest-side, rgba(243,226,234,0.85), rgba(245,236,226,0.4) 55%, rgba(255,253,251,0) 75%)"}}></div>
       <div data-drift="" style={{position:"absolute",left:"4%",bottom:"-80px",width:"300px",height:"300px",borderRadius:"50%",background:"radial-gradient(closest-side, rgba(206,169,97,0.18), rgba(206,169,97,0) 70%)"}}></div>
       <div data-spin="" style={{position:"absolute",right:"-120px",top:"-120px",width:"420px",height:"420px",borderRadius:"50%",border:"1px dashed rgba(151,113,62,0.24)"}}></div>
-      <div className="tm-about-hero" data-reveal="" style={{maxWidth:"1280px",margin:"0 auto",padding:"110px 32px 100px",position:"relative"}} data-wrap="" data-sec="">
+      <div className="tm-about-hero" data-reveal="" style={{maxWidth:"1280px",margin:"0 auto",padding:"50px 32px 70px",position:"relative"}} data-wrap="" data-sec="">
         <div className="tm-about-hero-copy">
           <div style={{fontFamily:"Manrope,sans-serif",fontSize:"11.5px",letterSpacing:"0.26em",color:"#97713E",marginBottom:"20px"}}>ABOUT TANUMANASA</div>
           <h1 data-shimmer="" style={{fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:"58px",lineHeight:"1.08",color:"#2A1620",margin:"0 0 24px",maxWidth:"740px",fontWeight:"600",letterSpacing:"-0.015em",textWrap:"pretty"}}>A lab that began in Kendujhar, aimed at the world.</h1>
@@ -37,7 +37,7 @@ export default function AboutPage() {
     </div>
 
     <div style={{background:"#FFFDFB",borderTop:"1px solid #EFE6DB"}}>
-      <div data-reveal="" style={{maxWidth:"1280px",margin:"0 auto",padding:"110px 32px",display:"grid",gridTemplateColumns:"1fr 1.2fr",gap:"88px"}} data-cols="2" data-wrap="" data-sec="">
+      <div data-reveal="" style={{maxWidth:"1280px",margin:"0 auto",padding:"70px 32px 110px",display:"grid",gridTemplateColumns:"1fr 1.2fr",gap:"88px"}} data-cols="2" data-wrap="" data-sec="">
         <div>
           <div style={{fontFamily:"Manrope,sans-serif",fontSize:"11.5px",letterSpacing:"0.24em",color:"#97713E",marginBottom:"16px"}}>OUR STORY</div>
           <h2 style={{fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:"40px",lineHeight:"1.16",color:"#2A1620",margin:"0",fontWeight:"600",letterSpacing:"-0.015em",textWrap:"pretty"}}>Form, mind, and a stubborn conviction.</h2>
