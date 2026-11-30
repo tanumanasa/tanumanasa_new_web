@@ -58,6 +58,7 @@ export default function EditorialForm({ kind, config, editing, initialPublishDat
         name="title"
         required
         maxLength={180}
+        placeholder={isBlog ? "Enter blog title" : "Enter newsroom title"}
         value={title}
         onChange={(event) => {
           setTitle(event.target.value);
@@ -77,6 +78,7 @@ export default function EditorialForm({ kind, config, editing, initialPublishDat
         maxLength={120}
         pattern="[A-Za-z0-9-]+"
         title="Use letters, numbers, and hyphens."
+        placeholder={isBlog ? "e.g. multilingual-ai-guide" : "e.g. tanumanasa-announcement"}
         defaultValue={editing?.slug || ''}
       />
 
@@ -99,6 +101,7 @@ export default function EditorialForm({ kind, config, editing, initialPublishDat
           name="category"
           required
           maxLength={60}
+          placeholder={isBlog ? "Enter blog category" : "Enter newsroom category"}
           value={category}
           onChange={(event) => setCategory(event.target.value)}
         />
@@ -121,6 +124,7 @@ export default function EditorialForm({ kind, config, editing, initialPublishDat
         required
         maxLength={500}
         rows={3}
+        placeholder={isBlog ? "Write a short summary for the blog card" : "Write a short summary for the newsroom card"}
         value={summary}
         onChange={(event) => setSummary(event.target.value)}
       />
@@ -136,7 +140,15 @@ export default function EditorialForm({ kind, config, editing, initialPublishDat
       <p className="editorial-image-help">{currentImage ? 'Leave this blank to keep the current image.' : `Optional. Add a cover image for the ${isBlog ? 'resource' : 'news'} card and article page.`}</p>
 
       <label htmlFor="editorial-body">Article body <span className="muted">(plain text; separate paragraphs with a blank line)</span></label>
-      <textarea id="editorial-body" name="body" required maxLength={50000} rows={12} defaultValue={editing?.body || ''} />
+      <textarea
+        id="editorial-body"
+        name="body"
+        required
+        maxLength={50000}
+        rows={12}
+        placeholder={isBlog ? "Write the blog article body..." : "Write the newsroom article body..."}
+        defaultValue={editing?.body || ''}
+      />
 
       <button
         className="editorial-preview-toggle"
