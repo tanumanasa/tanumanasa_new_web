@@ -25,7 +25,6 @@ function Card({ item, kind, index }) {
       <div className="tm-resource-content">
         {(item.date || item.meta) && <div className="meta"><span className="date">{item.date || item.meta}</span></div>}
         <h3>{item.title}</h3>
-        <p>{item.blurb}</p>
         <span className="cat">{item.cat}</span>
         {item.cta && <span className="sr-only">{item.cta}</span>}
       </div>

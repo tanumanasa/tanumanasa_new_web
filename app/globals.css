@@ -166,6 +166,7 @@ a.tm-card:hover{box-shadow:0 16px 40px rgba(85,9,43,.08);border-color:#E4D3C3;tr
 .editorial-social-share a{text-decoration:none}
 @media(max-width:800px){.editorial-related-list .tm-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.editorial-article-meta-row{gap:10px;margin:26px 0 18px}.editorial-article-category-date{font-size:9px;letter-spacing:.15em}.editorial-reader-toolbar{gap:5px}.editorial-reader-toolbar button{width:36px;height:36px}.editorial-article-body{font-size:15px}.editorial-related-list{margin-top:40px}.editorial-related-list h2{font-size:21px}.editorial-related-list .tm-grid3{grid-template-columns:1fr}.editorial-social-share{margin-top:32px}}
+.editorial-article--blog .editorial-article-meta-row{margin:16px 0 8px}
 
 /* careers */
 .tm-job{background:#fff;border:1px solid #EFE6DB;border-radius:16px;overflow:hidden}

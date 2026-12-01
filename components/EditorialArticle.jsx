@@ -12,7 +12,10 @@ export default function EditorialArticle({ entry, kind, relatedCards, backHref, 
 
   return (
     <main style={{ background: '#FFFDFB' }}>
-      <article style={{ maxWidth: '900px', margin: '0 auto', padding: '100px 32px 110px' }}>
+      <article
+        className={kind === 'blog' ? 'editorial-article editorial-article--blog' : 'editorial-article'}
+        style={{ maxWidth: '900px', margin: '0 auto', padding: kind === 'blog' ? '56px 32px 110px' : '100px 32px 110px' }}
+      >
         <Link href={backHref} className="tm-link">← Back to {backLabel}</Link>
         <EditorialReader
           title={entry.title}
