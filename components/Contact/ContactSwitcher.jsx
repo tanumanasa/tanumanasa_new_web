@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import ContactForm from './ContactForm';
+import ContactForm from '../ContactForm';
 
 const LI = 'https://www.linkedin.com/company/tanumanasa/';
 const INTENTS = [

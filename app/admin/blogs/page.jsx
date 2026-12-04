@@ -1,7 +1,5 @@
-import EditorialManager from '../EditorialManager';
+import AdminBlogs from '@/components/Admin/Blogs';
 
 export const dynamic = 'force-dynamic';
 
-export default function BlogsAdminPage({ searchParams }) {
-  return <EditorialManager kind="blog" searchParams={searchParams} />;
-}
+export default AdminBlogs;

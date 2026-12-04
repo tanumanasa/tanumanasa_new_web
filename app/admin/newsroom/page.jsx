@@ -1,7 +1,5 @@
-import EditorialManager from '../EditorialManager';
+import AdminNewsroom from '@/components/Admin/Newsroom';
 
 export const dynamic = 'force-dynamic';
 
-export default function NewsroomAdminPage({ searchParams }) {
-  return <EditorialManager kind="news" searchParams={searchParams} />;
-}
+export default AdminNewsroom;

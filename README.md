@@ -28,6 +28,7 @@ app/
 components/
   Header.jsx            Desktop nav + Products dropdown + mobile menu (hamburger)
   Footer.jsx            Links, social, newsletter
+  HomeLabScene.jsx      Home hero: 3D research lab + GSAP ScrollTrigger animations
   ContactForm.jsx       Reusable enquiry form (validation, states, CSRF)
   ContactSwitcher.jsx   Contact page enquiry-type chooser (?intent=careers&role=… prefill)
   SubscribeForm.jsx     Newsletter form
@@ -43,10 +44,16 @@ lib/
   session.js            Admin session + password check
   seo.js                Per-page metadata helper
 public/                 Logos, supporter logos, icons, share image
+public/basis/           Three.js Basis transcoder for KTX2 textures (copied on install)
 deploy/nginx.conf       Reverse-proxy + HTTPS config
 Dockerfile, ecosystem.config.cjs (PM2)
 ```
 Old `.html` URLs (e.g. `/About.html`) redirect permanently to the new clean URLs.
+
+The homepage's Three.js scene uses a WebGL2/GLSL shader and loads its Basis-compressed server
+perforation texture from `public/assets/server-perforation.ktx2`. `npm install` copies the matching
+Basis transcoder files from Three.js into `public/basis`; regenerate the procedural texture with
+`npm run assets:ktx2`. GSAP ScrollTrigger animates the equipment in response to scrolling.
 
 ## Deploy on a VPS (Ubuntu — DigitalOcean, AWS Lightsail/EC2, Hostinger VPS)
 ```bash

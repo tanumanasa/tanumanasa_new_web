@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import EditorialArticle from '@/components/EditorialArticle';
+import ResourceEditorialArticleSection from '@/components/Resources/ResourceEditorialArticleSection';
 import { getPublishedEditorialEntry, relatedEditorialCards } from '@/lib/editorial';
 import { pageMeta } from '@/lib/seo';
 
@@ -25,12 +25,9 @@ export default async function BlogArticlePage({ params }) {
   if (!entry) notFound();
 
   return (
-    <EditorialArticle
+    <ResourceEditorialArticleSection
       entry={entry}
-      kind="blog"
       relatedCards={relatedEditorialCards('blog', entry)}
-      backHref="/resources"
-      backLabel="resources"
     />
   );
 }

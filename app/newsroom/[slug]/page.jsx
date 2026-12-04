@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import EditorialArticle from '@/components/EditorialArticle';
+import NewsroomEditorialArticleSection from '@/components/Newsroom/NewsroomEditorialArticleSection';
 import { getPublishedEditorialEntry, relatedEditorialCards } from '@/lib/editorial';
 import { pageMeta } from '@/lib/seo';
 
@@ -25,12 +25,9 @@ export default async function NewsroomArticlePage({ params }) {
   if (!entry) notFound();
 
   return (
-    <EditorialArticle
+    <NewsroomEditorialArticleSection
       entry={entry}
-      kind="news"
       relatedCards={relatedEditorialCards('news', entry)}
-      backHref="/newsroom"
-      backLabel="newsroom"
     />
   );
 }
