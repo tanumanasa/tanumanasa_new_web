@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import AboutHeroArtwork from '@/components/AboutHeroArtwork';
 import NetworkBackground from '@/components/NetworkBackground';
 import { FaGithub, FaLinkedinIn, FaYoutube, FaXTwitter } from 'react-icons/fa6';
 import { SiHuggingface } from 'react-icons/si';
@@ -32,7 +31,7 @@ export default function AboutPage() {
           <h1 data-shimmer="" style={{fontFamily:"'Plus Jakarta Sans',sans-serif",fontSize:"58px",lineHeight:"1.08",color:"#2A1620",margin:"0 0 24px",maxWidth:"740px",fontWeight:"600",letterSpacing:"-0.015em",textWrap:"pretty"}}>A lab that began in Kendujhar, aimed at the world.</h1>
           <p style={{fontFamily:"Manrope,sans-serif",fontSize:"18px",lineHeight:"1.65",color:"#6B4E5E",margin:"0",maxWidth:"600px",textWrap:"pretty"}}>The story, mission and long horizon of an Odisha-born foundation-model lab and enterprise AI partner.</p>
         </div>
-        <AboutHeroArtwork />
+        <img className="tm-about-hero-art" src="/assets/about_illu 2 (2).svg" alt="Illustration representing Tanumanasa's AI research" />
       </div>
     </div>
 
