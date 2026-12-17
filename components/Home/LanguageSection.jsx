@@ -14,7 +14,7 @@ export default function LanguageSection() {
           <div data-orbit="" style={{position:"absolute",width:"236px",height:"236px",borderRadius:"50%",animationDuration:"26s",animationDirection:"reverse"}}>
             <span style={{position:"absolute",left:"50%",top:"-3px",marginLeft:"-3px",width:"6px",height:"6px",borderRadius:"50%",background:"#920D54",boxShadow:"0 0 10px 2px rgba(146,13,84,0.4)"}}></span>
           </div>
-          <img data-float="" src="/assets/logo-.svg" alt="Tanumanasa lotus emblem" width="170" height="170" style={{width:"170px",height:"170px",display:"block"}} />
+          <img data-float="" src="/assets/tanumanasa-mark.svg" alt="Tanumanasa lotus emblem" width="170" height="170" style={{width:"170px",height:"170px",display:"block"}} />
           <span style={{position:"absolute",top:"26px",left:"50%",transform:"translateX(-50%)",fontFamily:"Manrope,sans-serif",fontSize:"12px",color:"#97713E",background:"#FFFDFB",padding:"4px 12px",border:"1px solid #EFE6DB",borderRadius:"999px"}}>हिन्दी</span>
           <span style={{position:"absolute",bottom:"26px",left:"50%",transform:"translateX(-50%)",fontFamily:"Manrope,sans-serif",fontSize:"12px",color:"#97713E",background:"#FFFDFB",padding:"4px 12px",border:"1px solid #EFE6DB",borderRadius:"999px"}}>ଓଡ଼ିଆ</span>
           <span style={{position:"absolute",left:"34px",top:"50%",transform:"translateY(-50%)",fontFamily:"Manrope,sans-serif",fontSize:"12px",color:"#97713E",background:"#FFFDFB",padding:"4px 12px",border:"1px solid #EFE6DB",borderRadius:"999px"}}>বাংলা</span>

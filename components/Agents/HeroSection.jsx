@@ -13,7 +13,7 @@ export default function HeroSection() {
             <a href="#workflow" className="tm-btn tm-btn-ghost tm-btn-lg">How agents work</a>
           </div>
         </div>
-        <img className="tm-side-image-hero-art" src="/assets/enterprise.svg.jpeg" alt="An AI agent helping a person manage tasks and workflows" />
+        <img className="tm-side-image-hero-art" src="/assets/enterprice%202.svg" alt="An AI agent helping a person manage tasks and workflows" />
       </div>
     </div>
   );

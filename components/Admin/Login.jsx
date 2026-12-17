@@ -12,7 +12,7 @@ export default async function LoginPage({ searchParams }) {
     <main className="auth-page">
       <section className="auth" aria-labelledby="admin-login-heading">
         <div className="auth-brand">
-          <img src="/assets/logo-.svg" alt="Tanumanasa" width={90} height={90} />
+          <img src="/assets/tanumanasa-mark.svg" alt="Tanumanasa" width={90} height={90} />
         </div>
         <header className="auth-header">
           <p className="auth-kicker">Admin portal</p>
