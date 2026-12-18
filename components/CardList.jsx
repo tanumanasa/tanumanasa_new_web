@@ -70,13 +70,41 @@ export default function CardList({ kind, label = 'Filter', categories = [], show
   const [active, setActive] = useState(showAll ? 'All' : cats[0] || 'All');
 
   useEffect(() => {
+    if (!showFilters) return;
     const fromHash = () => filterOptions.find((c) => slug(c) === window.location.hash.slice(1));
-    const m = fromHash();
-    setActive(m || (showAll ? 'All' : cats[0] || 'All'));
-    const onHash = () => { const x = fromHash(); if (x) setActive(x); };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, [cats, filterOptions, showAll]);
+    const syncFromHash = () => {
+      const m = fromHash();
+      if (m) setActive(m);
+      else if (!window.location.hash) setActive(showAll ? 'All' : cats[0] || 'All');
+    };
+
+    syncFromHash();
+
+    const onHistoryChange = () => queueMicrotask(syncFromHash);
+    const origPushState = window.history.pushState;
+    const origReplaceState = window.history.replaceState;
+
+    window.history.pushState = function (...args) {
+      const result = origPushState.apply(this, args);
+      onHistoryChange();
+      return result;
+    };
+    window.history.replaceState = function (...args) {
+      const result = origReplaceState.apply(this, args);
+      onHistoryChange();
+      return result;
+    };
+
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+
+    return () => {
+      window.history.pushState = origPushState;
+      window.history.replaceState = origReplaceState;
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
+  }, [cats, filterOptions, showAll, showFilters]);
 
   function choose(c) {
     setActive(c);

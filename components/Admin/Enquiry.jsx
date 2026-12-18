@@ -4,6 +4,7 @@ import { getAdmin } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { INTENTS, STATUSES } from '@/lib/config';
 import AdminNav, { fmtDate } from '@/app/admin/AdminNav';
+import AdminSelect from '@/app/admin/AdminSelect';
 import { deleteEnquiry, updateEnquiry } from '@/app/admin/actions';
 
 export const dynamic = 'force-dynamic';
@@ -47,9 +48,13 @@ export default async function EnquiryPage({ searchParams }) {
                 <form action={updateEnquiry} className="stack">
                   <input type="hidden" name="id" value={item.id} />
                   <label htmlFor="st"><b>Status</b></label>
-                  <select id="st" name="status" defaultValue={item.status}>
-                    {Object.entries(STATUSES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                  </select>
+                  <AdminSelect
+                    id="st"
+                    name="status"
+                    defaultValue={item.status}
+                    ariaLabel="Status"
+                    options={Object.entries(STATUSES).map(([k, v]) => ({ value: k, label: v, dot: true, toneClass: `s-${k}` }))}
+                  />
                   <label htmlFor="nt"><b>Internal notes</b></label>
                   <textarea id="nt" name="notes" rows={6} defaultValue={item.notes || ''} />
                   <button type="submit">Save</button>

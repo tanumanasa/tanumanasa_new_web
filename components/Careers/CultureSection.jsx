@@ -7,7 +7,7 @@ export default function CultureSection() {
         <div style={{background:"#fff",border:"1px solid #EFE6DB",borderRadius:"16px",padding:"38px 36px"}}>
           <div style={{fontFamily:"Manrope,sans-serif",fontSize:"11px",letterSpacing:"0.2em",color:"#920D54",marginBottom:"12px"}}>INTERNSHIPS</div>
           <p style={{fontFamily:"Manrope,sans-serif",fontSize:"15.5px",lineHeight:"1.7",color:"#6B4E5E",margin:"0 0 18px"}}>A structured programme: real model work, a named mentor, and a final artefact you can publish. Open to students across India.</p>
-          <a className="hv5" href="https://forms.gle/wuyVh6dzpdiiVrUDA" target="_blank" rel="noopener noreferrer" style={{fontFamily:"Manrope,sans-serif",fontSize:"14.5px",fontWeight:"700",color:"#920D54",textDecoration:"none"}}>How to apply →</a>
+          <a className="hv5" href="https://forms.gle/wuyVh6dzpdiiVrUDA" target="_blank" rel="noopener noreferrer" style={{fontFamily:"Manrope,sans-serif",fontSize:"14.5px",fontWeight:"700",color:"#920D54",textDecoration:"none"}}>Apply Now →</a>
         </div>
         <div style={{background:"#fff",border:"1px solid #EFE6DB",borderRadius:"16px",padding:"38px 36px"}}>
           <div style={{fontFamily:"Manrope,sans-serif",fontSize:"11px",letterSpacing:"0.2em",color:"#920D54",marginBottom:"12px"}}>RESEARCH FELLOWSHIPS</div>

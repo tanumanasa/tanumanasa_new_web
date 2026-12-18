@@ -4,6 +4,8 @@ import { getAdmin } from '@/lib/session';
 import { getDb } from '@/lib/db';
 import { INTENTS, STATUSES } from '@/lib/config';
 import AdminNav, { fmtDate } from '@/app/admin/AdminNav';
+import EnquiryEmailCell from '@/app/admin/EnquiryEmailCell';
+import EnquiryStatusSelect from '@/app/admin/EnquiryStatusSelect';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,12 +32,12 @@ export default async function SubmissionsPage() {
               {!enquiries.length && <tr><td colSpan={6} className="muted">No enquiries yet.</td></tr>}
               {enquiries.map((row, index) => (
                 <tr key={`enquiry-${row.id}`}>
-                  <td data-label="S.No."><Link href={`/admin/enquiry?id=${row.id}`}>S.No.{index + 1}</Link></td>
+                  <td data-label="S.No.">{index + 1}</td>
                   <td data-label="Received">{fmtDate(row.created_at)}</td>
                   <td data-label="Type">{INTENTS[row.intent] || row.intent}</td>
                   <td data-label="From"><Link href={`/admin/enquiry?id=${row.id}`}><b>{row.name}</b></Link><br /><span className="muted">{row.email}</span></td>
-                  <td data-label="Status"><span className={`pill s-${row.status}`}>{STATUSES[row.status] || row.status}</span></td>
-                  <td data-label="Email">{row.email_sent ? 'Sent' : <span className="muted">Not sent</span>}</td>
+                  <td data-label="Status"><EnquiryStatusSelect id={row.id} status={row.status} /></td>
+                  <td data-label="Email"><EnquiryEmailCell id={row.id} email={row.email} emailSent={row.email_sent} /></td>
                 </tr>
               ))}
             </tbody>

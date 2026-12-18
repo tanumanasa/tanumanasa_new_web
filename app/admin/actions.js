@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { EDITORIAL_IMAGE_DIR, getDb, nowIso } from '@/lib/db';
 import { EDITORIAL_KINDS, getResourceCategories } from '@/lib/editorial';
@@ -81,6 +82,30 @@ export async function updateEnquiry(formData) {
   if (!STATUSES[status] || !id) redirect('/admin');
   getDb().prepare('UPDATE enquiries SET status = ?, notes = ? WHERE id = ?').run(status, clean(String(formData.get('notes') || ''), 4000), id);
   redirect(`/admin/enquiry?id=${id}&saved=1`);
+}
+
+export async function updateEnquiryStatus(id, status) {
+  await requireAdmin();
+  const enquiryId = Number(id);
+  const nextStatus = String(status || '');
+  if (!STATUSES[nextStatus] || !enquiryId) return { ok: false };
+  getDb().prepare('UPDATE enquiries SET status = ? WHERE id = ?').run(nextStatus, enquiryId);
+  revalidatePath('/admin');
+  revalidatePath('/admin/submissions');
+  revalidatePath('/admin/enquiry');
+  return { ok: true, status: nextStatus };
+}
+
+export async function updateEnquiryEmailSent(id, sent) {
+  await requireAdmin();
+  const enquiryId = Number(id);
+  if (!enquiryId) return { ok: false };
+  const nextSent = sent === true || sent === 1 || sent === '1' ? 1 : 0;
+  getDb().prepare('UPDATE enquiries SET email_sent = ? WHERE id = ?').run(nextSent, enquiryId);
+  revalidatePath('/admin');
+  revalidatePath('/admin/submissions');
+  revalidatePath('/admin/enquiry');
+  return { ok: true, email_sent: nextSent };
 }
 
 export async function deleteEnquiry(formData) {

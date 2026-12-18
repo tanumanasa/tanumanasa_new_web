@@ -98,7 +98,7 @@ export default function OpenRolesSection() {
             </div>
           </details>
         </div>
-        <p style={{fontFamily:"Manrope,sans-serif",fontSize:"15px",color:"#6B4E5E",margin:"28px 0 0"}}>{"Don't see your role? "}<Link href="/contact?intent=careers" className="tm-link">Send us your profile →</Link></p>
+        <p style={{fontFamily:"Manrope,sans-serif",fontSize:"15px",color:"#6B4E5E",margin:"28px 0 0"}}>{"Don't see your role? "}<Link href="https://docs.google.com/forms/d/e/1FAIpQLSdbbYTDix_XnE8oW8HjrhTYGHeF75jEO4uCm0JCyB6-RAX6MA/viewform" className="tm-link">Send us your profile →</Link></p>
       </div>
     </div>
   );
