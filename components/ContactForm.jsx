@@ -77,6 +77,9 @@ export default function ContactForm({
     const r = await postJSON('/api/contact', { ...v, intent, page: window.location.pathname });
     setBusy(false);
     if (r.ok) {
+      if (r.emailSent === false) {
+        console.warn(`[contact] Enquiry #${r.id} saved, but email delivery is currently unavailable.`);
+      }
       setV(blank(detailValue));
       setErr({});
       setStatus({ state: 'ok', text: r.message });

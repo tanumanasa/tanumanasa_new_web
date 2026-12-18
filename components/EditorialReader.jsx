@@ -4,6 +4,64 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { FaLinkedinIn, FaTwitter } from 'react-icons/fa';
 import { FiPause, FiPlay, FiShare2, FiSquare, FiVolume2 } from 'react-icons/fi';
 
+function pickClearVoice(voices) {
+  const english = voices.filter((v) => v.lang?.toLowerCase().startsWith('en'));
+  if (!english.length) return voices[0] || null;
+
+  const femaleNames = /(neerja|aria|jenny|libby|sonia|veena|samantha|ava|allison|zoe|serena|karen|moira|tessa|heera|zira|hazel|susan|kate|emma|female|woman)/;
+  const maleNames = /(david|mark|ravi|george|daniel|rishi|alex|prabhat|ryan|guy|christopher|eric|roger|steffan|andrew|brian|thomas|oliver|male|man\b)/;
+
+  const score = (v) => {
+    const name = v.name.toLowerCase();
+    const lang = v.lang.toLowerCase();
+    let s = 0;
+    if (femaleNames.test(name)) s += 140;
+    if (maleNames.test(name)) s -= 160;
+    if (/(natural|neural|online)/.test(name)) s += 110;
+    if (/(google uk english female|google us english|enhanced|premium|wavenet|studio)/.test(name)) s += 80;
+    else if (/google/.test(name)) s += 55;
+    if (!v.localService) s += 25;
+    if (lang === 'en-in') s += 15;
+    else if (lang === 'en-gb' || lang === 'en-us') s += 10;
+    if (v.default) s += 2;
+    return s;
+  };
+
+  return [...english].sort((a, b) => score(b) - score(a))[0];
+}
+
+function normalizeSpeechText(text) {
+  return String(text || '')
+    .replace(/\s*·\s*/g, ', ')
+    .replace(/\s*[—–]\s*/g, ', ')
+    .replace(/;\s*/g, ', ')
+    .replace(/[*_`#]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function splitIntoChunks(text, maxLen = 380) {
+  const clean = normalizeSpeechText(text);
+  if (!clean || clean.length <= maxLen) return clean ? [clean] : [];
+
+  const sentences = clean.split(/(?<=[.!?])\s+/);
+  const chunks = [];
+  let buffer = '';
+
+  for (const sentence of sentences) {
+    if (!buffer) {
+      buffer = sentence;
+    } else if (buffer.length + 1 + sentence.length <= maxLen) {
+      buffer += ` ${sentence}`;
+    } else {
+      chunks.push(buffer);
+      buffer = sentence;
+    }
+  }
+  if (buffer) chunks.push(buffer);
+  return chunks;
+}
+
 export default function EditorialReader({ title, summary, body, category, date, imageUrl, relatedContent }) {
   const paragraphs = useMemo(
     () => body.split(/\r?\n\s*\r?\n/).map((text) => text.trim()).filter(Boolean),
@@ -25,22 +83,64 @@ export default function EditorialReader({ title, summary, body, category, date, 
   const [shareUrl, setShareUrl] = useState('');
   const readingRef = useRef(false);
   const sessionRef = useRef(0);
+  const voiceRef = useRef(null);
+  const pauseTimerRef = useRef(null);
 
-  function speakParagraph(index, session) {
+  function clearPauseTimer() {
+    if (pauseTimerRef.current) {
+      clearTimeout(pauseTimerRef.current);
+      pauseTimerRef.current = null;
+    }
+  }
+
+  function speakChunk(index, chunks, chunkIndex, session) {
     if (!readingRef.current || sessionRef.current !== session) return;
 
-    const utterance = new window.SpeechSynthesisUtterance(segments[index].text);
-    utterance.lang = 'en-IN';
+    const text = chunks[chunkIndex];
+    if (!text) {
+      if (index + 1 < segments.length) {
+        clearPauseTimer();
+        pauseTimerRef.current = setTimeout(() => {
+          speakParagraph(index + 1, session);
+        }, 120);
+      } else {
+        readingRef.current = false;
+        setReading(false);
+        setPaused(false);
+        setActiveSegment(-1);
+        setMessage('Finished reading.');
+      }
+      return;
+    }
+
+    const utterance = new window.SpeechSynthesisUtterance(text);
+    const voice = voiceRef.current || pickClearVoice(window.speechSynthesis.getVoices());
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    } else {
+      utterance.lang = 'en-IN';
+    }
+    utterance.rate = 0.93;
+    utterance.pitch = 0.98;
+    utterance.volume = 0.92;
+
     utterance.onstart = () => {
-      if (sessionRef.current === session) {
+      if (sessionRef.current === session && chunkIndex === 0) {
         setActiveSegment(index);
         setMessage(`Reading section ${index + 1} of ${segments.length}.`);
       }
     };
     utterance.onend = () => {
       if (!readingRef.current || sessionRef.current !== session) return;
-      if (index + 1 < segments.length) {
-        speakParagraph(index + 1, session);
+      if (chunkIndex + 1 < chunks.length) {
+        speakChunk(index, chunks, chunkIndex + 1, session);
+      } else if (index + 1 < segments.length) {
+        clearPauseTimer();
+        const pauseMs = index < 2 ? 200 : 140;
+        pauseTimerRef.current = setTimeout(() => {
+          speakParagraph(index + 1, session);
+        }, pauseMs);
       } else {
         readingRef.current = false;
         setReading(false);
@@ -51,6 +151,7 @@ export default function EditorialReader({ title, summary, body, category, date, 
     };
     utterance.onerror = (event) => {
       if (!readingRef.current || sessionRef.current !== session) return;
+      if (event.error === 'interrupted' || event.error === 'canceled') return;
       readingRef.current = false;
       setReading(false);
       setPaused(false);
@@ -58,6 +159,12 @@ export default function EditorialReader({ title, summary, body, category, date, 
       setMessage(`Audio playback stopped: ${event.error}.`);
     };
     window.speechSynthesis.speak(utterance);
+  }
+
+  function speakParagraph(index, session) {
+    if (!readingRef.current || sessionRef.current !== session) return;
+    const chunks = splitIntoChunks(segments[index]?.text);
+    speakChunk(index, chunks, 0, session);
   }
 
   function startReading() {
@@ -71,7 +178,9 @@ export default function EditorialReader({ title, summary, body, category, date, 
     }
 
     const session = ++sessionRef.current;
+    clearPauseTimer();
     window.speechSynthesis.cancel();
+    voiceRef.current = pickClearVoice(window.speechSynthesis.getVoices());
     readingRef.current = true;
     setReading(true);
     setPaused(false);
@@ -99,6 +208,7 @@ export default function EditorialReader({ title, summary, body, category, date, 
   function stopReading() {
     sessionRef.current += 1;
     readingRef.current = false;
+    clearPauseTimer();
     window.speechSynthesis?.cancel();
     setReading(false);
     setPaused(false);
@@ -132,10 +242,19 @@ export default function EditorialReader({ title, summary, body, category, date, 
 
   useEffect(() => {
     setShareUrl(window.location.href);
+    const synth = window.speechSynthesis;
+    const syncVoice = () => {
+      if (!synth) return;
+      voiceRef.current = pickClearVoice(synth.getVoices());
+    };
+    syncVoice();
+    synth?.addEventListener?.('voiceschanged', syncVoice);
     return () => {
       sessionRef.current += 1;
       readingRef.current = false;
-      window.speechSynthesis?.cancel();
+      clearPauseTimer();
+      synth?.removeEventListener?.('voiceschanged', syncVoice);
+      synth?.cancel();
     };
   }, []);
 

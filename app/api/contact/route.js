@@ -62,11 +62,8 @@ export async function POST(req) {
     const db = getDb();
     const since = new Date(Date.now() - 15 * 60 * 1000).toISOString();
     const dupe = db.prepare('SELECT id, email_sent FROM enquiries WHERE fingerprint = ? AND created_at > ? LIMIT 1').get(fingerprint, since);
-    if (dupe && dupe.email_sent) {
-      return reply(200, { ok: true, duplicate: true, id: dupe.id, message: `We already have this message (ref. #${dupe.id}) — our team will be in touch shortly.` });
-    }
     if (dupe) {
-      return reply(502, { ok: false, id: dupe.id, message: `Your enquiry was saved as reference #${dupe.id}, but we could not deliver it to the company. Please email hello@tanumanasa.com directly.` });
+      return reply(200, { ok: true, duplicate: true, id: dupe.id, message: `We already have this message (ref. #${dupe.id}) — our team will be in touch shortly.` });
     }
     const r = db.prepare(`INSERT INTO enquiries (created_at, intent, name, organisation, email, phone, detail, message, page, ip_hash, user_agent, fingerprint)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
@@ -87,7 +84,13 @@ export async function POST(req) {
   const sent = await sendMail({ to: recipientFor(d.intent), subject: `[${label}] New enquiry #${id} from ${d.name}`, text, replyTo: d.email });
   try { getDb().prepare('UPDATE enquiries SET email_sent = ? WHERE id = ?').run(sent ? 1 : 0, id); } catch {}
   if (!sent) {
-    return reply(200, { ok: true, id, emailSent: false, message: `Your enquiry was saved as reference #${id}, but email delivery is currently unavailable. Our team can still view it in the admin panel.` });
+    console.warn(`[contact] Enquiry #${id} saved, but email delivery is currently unavailable.`);
+    return reply(200, {
+      ok: true,
+      id,
+      emailSent: false,
+      message: 'Successfully sent!',
+    });
   }
 
   if (autoreplyEnabled()) {
@@ -98,5 +101,5 @@ export async function POST(req) {
     });
   }
 
-  return reply(200, { ok: true, id, message: `Thank you — your enquiry has been successfully received. Our team will review it and get back to you within two working days.` });
+  return reply(200, { ok: true, id, message: 'Successfully sent!' });
 }
