@@ -55,7 +55,7 @@ export default async function EditorialManager({ kind, searchParams }) {
             <h1>{config.label}</h1>
             <p className="muted">Create, edit and publish content on the public {kind === 'blog' ? 'Resources' : 'Newsroom'} page.</p>
           </div>
-          <Link className="btn" href={`${config.route}?new=1`} scroll={false}>+ New {kind === 'blog' ? 'blog post' : 'news item'}</Link>
+          <Link className="btn" href={`${config.route}?new=1`} scroll={false}>+ New {kind === 'blog' ? 'resource' : 'news item'}</Link>
         </div>
 
         {kind === 'blog' && (
@@ -153,9 +153,9 @@ export default async function EditorialManager({ kind, searchParams }) {
           <section className="editorial-empty">
             <div className="editorial-empty-icon"><FiFileText aria-hidden="true" /></div>
             <p className="editorial-empty-label">CONTENT LIBRARY</p>
-            <h2>No {kind === 'blog' ? 'blog posts' : 'news items'} yet</h2>
+            <h2>No {kind === 'blog' ? 'resources' : 'news items'} yet</h2>
             <p className="editorial-empty-copy">Add a title, summary, and article body to get started. Drafts stay private until you publish.</p>
-            <Link className="btn" href={`${config.route}?new=1`} scroll={false}>+ Create your first {kind === 'blog' ? 'blog post' : 'news item'}</Link>
+            <Link className="btn" href={`${config.route}?new=1`} scroll={false}>+ Create your first {kind === 'blog' ? 'resource' : 'news item'}</Link>
             <p className="editorial-empty-note">Existing curated cards remain visible on the public page.</p>
           </section>
         )}
@@ -164,7 +164,7 @@ export default async function EditorialManager({ kind, searchParams }) {
         <div className="editorial-modal-backdrop">
           <section className="card editorial-modal" role="dialog" aria-modal="true" aria-labelledby="editorial-modal-title">
             <div className="editorial-modal-heading">
-              <h2 id="editorial-modal-title">{editing ? 'Edit content' : `New ${kind === 'blog' ? 'blog post' : 'news item'}`}</h2>
+              <h2 id="editorial-modal-title">{editing ? 'Edit content' : `New ${kind === 'blog' ? 'resource' : 'news item'}`}</h2>
               <Link className="editorial-modal-close" href={config.route} aria-label="Close dialog">×</Link>
             </div>
             {sp.error && <p className="alert err" role="alert">{errorMessages[sp.error] || 'Unable to complete that action.'}</p>}

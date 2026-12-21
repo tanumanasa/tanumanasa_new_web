@@ -28,7 +28,7 @@ export default function AdminNav({ active, enquiries, subscribers }) {
         <span className="adm-nav-label adm-nav-label-secondary">PUBLISHING</span>
         <nav className="adm-nav" aria-label="Content management">
           <Link className={`adm-nav-item ${active === 'blogs' ? 'on' : ''}`} href="/admin/blogs" aria-current={active === 'blogs' ? 'page' : undefined}>
-            <FiBookOpen aria-hidden="true" /><span>Blogs</span>
+            <FiBookOpen aria-hidden="true" /><span>Resources</span>
           </Link>
           <Link className={`adm-nav-item ${active === 'newsroom' ? 'on' : ''}`} href="/admin/newsroom" aria-current={active === 'newsroom' ? 'page' : undefined}>
             <FiRadio aria-hidden="true" /><span>Newsroom</span>

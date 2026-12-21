@@ -58,7 +58,7 @@ export default function EditorialForm({ kind, config, editing, initialPublishDat
         name="title"
         required
         maxLength={180}
-        placeholder={isBlog ? "Enter blog title" : "Enter newsroom title"}
+        placeholder={isBlog ? "Enter resource title" : "Enter newsroom title"}
         value={title}
         onChange={(event) => {
           setTitle(event.target.value);
@@ -101,7 +101,7 @@ export default function EditorialForm({ kind, config, editing, initialPublishDat
           name="category"
           required
           maxLength={60}
-          placeholder={isBlog ? "Enter blog category" : "Enter newsroom category"}
+          placeholder={isBlog ? "Enter resource category" : "Enter newsroom category"}
           value={category}
           onChange={(event) => setCategory(event.target.value)}
         />
@@ -124,7 +124,7 @@ export default function EditorialForm({ kind, config, editing, initialPublishDat
         required
         maxLength={500}
         rows={3}
-        placeholder={isBlog ? "Write a short summary for the blog card" : "Write a short summary for the newsroom card"}
+        placeholder={isBlog ? "Write a short summary for the resource card" : "Write a short summary for the newsroom card"}
         value={summary}
         onChange={(event) => setSummary(event.target.value)}
       />
@@ -146,7 +146,7 @@ export default function EditorialForm({ kind, config, editing, initialPublishDat
         required
         maxLength={50000}
         rows={12}
-        placeholder={isBlog ? "Write the blog article body..." : "Write the newsroom article body..."}
+        placeholder={isBlog ? "Write the resource article body..." : "Write the newsroom article body..."}
         defaultValue={editing?.body || ''}
       />
 
